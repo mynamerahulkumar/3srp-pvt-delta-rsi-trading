@@ -1,0 +1,59 @@
+# Copy to config.yaml. Set DELTA_API_KEY and DELTA_API_SECRET in repo-root .env (not in YAML).
+
+# Optional: used by run_bot_once.py when --seconds is omitted (CLI --seconds overrides).
+system:
+  run_bot_once_cli_follow_seconds: 30
+
+exchange:
+  # India: https://api.india.delta.exchange  Global: https://api.delta.exchange
+  base_url: "https://api.delta.exchange"
+
+trading:
+  symbol: "BTCUSD"
+  timeframe: "1m"
+  quantity: 1
+  leverage: 5
+  margin_mode: "isolated"
+
+strategy:
+  rsi_period: 14
+  buy_rsi_level: 30
+  sell_rsi_level: 70
+
+risk_management:
+  enable_bracket_tp_sl: true
+  take_profit_percent: 5
+  stop_loss_percent: 3
+  tp_limit_buffer_percent: 0.1
+  sl_limit_buffer_percent: 0.1
+  bracket_stop_trigger_method: "mark_price"
+
+execution:
+  order_type: "market"
+  cooldown_seconds: 20
+  max_open_positions: 1
+  enable_long: true
+  enable_short: true
+  reduce_only: false
+  dry_run: false
+  poll_interval_seconds: 5
+  api_max_retries: 3
+  api_retry_base_delay_seconds: 1.0
+
+logging:
+  save_logs: true
+  log_file: "logs/bot.log"
+  log_max_bytes: 1048576
+  log_backup_count: 5
+
+dashboard:
+  enable_terminal_ui: true
+  refresh_interval: 2
+  log_tail_lines: 12
+
+bonus:
+  telegram_enabled: false
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+  trade_history_csv: "data/trade_history.csv"
+  daily_pnl_json: "data/daily_pnl.json"
